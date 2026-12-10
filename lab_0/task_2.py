@@ -1,6 +1,6 @@
 def calc_fib(n: int) -> int:
     if n < 0:
-        raise ValueError('"n" can\'t be negative')
+        raise ValueError('"n" must be non-negative')
     if n < 2: return n
     prev = 0
     curr = 1
@@ -9,4 +9,7 @@ def calc_fib(n: int) -> int:
     return curr
 
 if __name__ == '__main__':
-    print(calc_fib(45))
+    filename = 'input_task2_max'
+    with open(filename, 'r', encoding='utf-8') as fi:
+        num = int(fi.readline())
+    print(calc_fib(num))

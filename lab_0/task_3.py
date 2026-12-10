@@ -1,12 +1,12 @@
-def calc_fib_last_digit(n: int) -> int:
-    if n < 0:
-        raise ValueError('"n" must be non-negative')
-    if n < 2: return n
-    prev = 0
-    curr = 1
-    for _ in range(2, n + 1):
-        prev, curr = curr, (prev + curr) % 10
-    return curr
+def merge(A, p, q, r):
+    L = A[p:q+1] + [float('inf')]
+    R = A[q+1:r+1] + [float('inf')]
+    i, j = 1, 1
+    for idx in range(r - p + 1):
+
 
 if __name__ == '__main__':
-    print(calc_fib_last_digit(327305))
+    filename = 'input_task3_ex2'
+    with open(filename, 'r', encoding='utf-8') as fi:
+        num = int(fi.readline())
+    print(calc_fib_last_digit(num % 60))

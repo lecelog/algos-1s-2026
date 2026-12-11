@@ -1,0 +1,16 @@
+15
+add 12345 Alice
+add 274489 Bob
+add 536633 Carol
+find 12345
+find 274489
+find 536633
+del 274489
+find 12345
+find 274489
+find 536633
+add 274489 David
+find 274489
+add 12345 Eve
+find 12345
+find 536633

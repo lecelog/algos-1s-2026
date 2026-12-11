@@ -1,0 +1,19 @@
+18
+find 0
+add 0 zero
+find 0
+del 0
+find 0
+add 9999999 max
+find 9999999
+add 1 A
+add 1 B
+find 1
+del 1
+del 1
+find 1
+add 1234567 name
+find 1234567
+del 1234567
+find 1234567
+find 9999999

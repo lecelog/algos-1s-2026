@@ -1,37 +1,58 @@
-def charge(money, k, coins, counts):
-    INF = 10 ** 9
-    dp = [[INF] * (money + 1) for _ in range(k + 1)]
+def dp_change(money, coins):
+    INF = float('inf')
+    MinNumCoins = [INF] * (money + 1)
+    MinNumCoins[0] = 0
 
-    dp[0][0] = 0
+    for m in range(1, money + 1):
+        for coin in coins:
+            if m >= coin:
+                NumCoins = MinNumCoins[m - coin] + 1
 
-    # кол-во типов монет
-    for i in range(1, k + 1):
-        coin_val = coins[i - 1]
-        max_count = counts[i - 1]
+                if NumCoins < MinNumCoins[m]:
+                    MinNumCoins[m] = NumCoins
 
-        # итоговая сумма
-        for j in range(money + 1):
-            dp[i][j] = dp[i - 1][j]
+    return MinNumCoins[money] if MinNumCoins[money] != INF else -1
 
-            for x in range(1, max_count + 1):
-                weight = x * coin_val
-                if weight > j:
-                    break
 
-                if dp[i - 1][j - weight] != INF:
-                    dp[i][j] = min(dp[i][j], dp[i - 1][j - weight] + x)
+def dp_change_limited(money, coins, counts):
+    INF = float('inf')
+    MinNumCoins = [INF] * (money + 1)
+    MinNumCoins[0] = 0
 
-    ans = dp[k][money]
-    return ans if ans != INF else -1
+    for coin, count in zip(coins, counts):
+        power = 1
+
+        while count > 0:
+            take = min(power, count)
+            value = coin * take
+
+            for m in range(money, value - 1, -1):
+                NumCoins = MinNumCoins[m - value] + take
+
+                if NumCoins < MinNumCoins[m]:
+                    MinNumCoins[m] = NumCoins
+
+            count -= take
+            power *= 2
+
+    return MinNumCoins[money] if MinNumCoins[money] != INF else -1
 
 
 def main():
-    filename = 'input_task1_ex2'
+    filename = 'input_task1_ex4'
     with open(filename, 'r', encoding='utf-8') as fi:
-        money, k = map(int, fi.readline().split())
-        coins = list(map(int, fi.readline().split()))
-        amount = list(map(int, fi.readline().split()))
-        print(charge(money, k, coins, amount))
+        lines = [line.strip() for line in fi if line.strip()]
+
+    money, k = map(int, lines[0].split())
+    coins = list(map(int, lines[1].split()))
+
+    if len(lines) == 2:
+        result = dp_change(money, coins)
+    else:
+        counts = list(map(int, lines[2].split()))
+        result = dp_change_limited(money, coins, counts)
+
+    print(result)
 
 
 if __name__ == '__main__':
